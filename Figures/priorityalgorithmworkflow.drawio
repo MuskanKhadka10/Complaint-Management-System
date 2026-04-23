@@ -1,0 +1,191 @@
+<mxfile host="65bd71144e">
+    <diagram id="TL04wPtVacol2EdnLLV2" name="Priority Classification Algorithm">
+        <mxGraphModel dx="1975" dy="1014" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="4" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;START&lt;br&gt;(New Complaint)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="290" y="60" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="5" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="4" target="6">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="6" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;1. Initialize Classifier&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=13;strokeWidth=1;" vertex="1" parent="1">
+                    <mxGeometry x="265" y="140" width="170" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="7" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="6" target="8">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="8" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;Model&lt;br&gt;Exists?&lt;/font&gt;" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=13;fontStyle=1;strokeWidth=1;" vertex="1" parent="1">
+                    <mxGeometry x="290" y="205" width="120" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="9" value="YES" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;exitX=0;exitY=0.5;entryX=0.5;entryY=0;fontSize=12;fontStyle=1;fontColor=#000000;" edge="1" parent="1" source="8" target="10">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="10" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Load Saved Model&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;strokeWidth=1;" vertex="1" parent="1">
+                    <mxGeometry x="120" y="310" width="140" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="11" value="NO" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;fontSize=12;fontStyle=1;fontColor=#000000;" edge="1" parent="1" source="8" target="12">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="12" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;TRAINING SUBPROCESS&lt;br&gt;───────────────────&lt;br&gt;1. Load Training Data&lt;br&gt;2. Train TF-IDF Model&lt;br&gt;3. Extract All Features&lt;br&gt;4. Fit Feature Scaler&lt;br&gt;5. Train Decision Tree&lt;br&gt;6. Save Model&lt;/font&gt;&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;align=left;spacingLeft=10;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="530" y="320" width="180" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="13" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="10" target="15">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="190" y="420"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="14" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;exitX=0;exitY=0.75;entryX=1;entryY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="12" target="15">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="15" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;2. FEATURE EXTRACTION&lt;br&gt;─────────────────────────&lt;br&gt;• Basic Text (length, word count)&lt;br&gt;• Punctuation (!, ?, CAPS ratio)&lt;br&gt;• Urgency Keywords (high/med/low)&lt;br&gt;• Sentiment (positive/negative)&lt;br&gt;• Pattern Features (errors, deadlines)&lt;br&gt;• TF-IDF Vectors&lt;br&gt;&lt;/font&gt;&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;align=left;spacingLeft=10;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="215" y="380" width="270" height="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="16" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="15" target="17">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="17" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b style=&quot;&quot;&gt;3. Scale Features&lt;br&gt;Z-score: (x - μ) / σ&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;strokeWidth=1;" vertex="1" parent="1">
+                    <mxGeometry x="265" y="560" width="170" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="18" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="17" target="19">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="19" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;4. PREDICT PRIORITY&lt;br&gt;(Decision Tree Classifier)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;strokeWidth=3;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+                    <mxGeometry x="250" y="630" width="200" height="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="20" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="19" target="21">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="21" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;5. Calculate Confidence Score&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;strokeWidth=1;" vertex="1" parent="1">
+                    <mxGeometry x="250" y="705" width="200" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="22" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="21" target="23">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="23" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;6. Find Similar Complaints&lt;br&gt;(Cosine Similarity)&lt;/font&gt;&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;strokeWidth=1;" vertex="1" parent="1">
+                    <mxGeometry x="250" y="770" width="200" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="24" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="23" target="25">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="25" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;7. Analyze Contributing Features&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;strokeWidth=1;" vertex="1" parent="1">
+                    <mxGeometry x="250" y="840" width="200" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="26" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="25" target="27">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="27" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;8. Update Database &amp;amp;&lt;br&gt;Log Classification&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;strokeWidth=1;" vertex="1" parent="1">
+                    <mxGeometry x="265" y="905" width="170" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="28" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="27" target="29">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="29" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;END&lt;br&gt;(Return Result)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="290" y="975" width="120" height="60" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="RIQZQfaFNKOgK_t__wci" name="Page-2">
+        <mxGraphModel dx="1712" dy="879" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-2" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;START&lt;br&gt;(New Report)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="300" y="50" width="110" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-3" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;" edge="1" parent="1" source="Ml3qjH94-lpRI3hx8yEy-2" target="Ml3qjH94-lpRI3hx8yEy-4">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-4" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;1. Initialize Encryption System&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;strokeWidth=1;" vertex="1" parent="1">
+                    <mxGeometry x="265" y="115" width="180" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-5" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;" edge="1" parent="1" source="Ml3qjH94-lpRI3hx8yEy-4" target="Ml3qjH94-lpRI3hx8yEy-6">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-6" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;Master Key&lt;br&gt;Exists?&lt;/font&gt;" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="302" y="179" width="117" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-7" value="YES" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;fontSize=11;fontStyle=1;fontColor=#000000;" edge="1" parent="1" source="Ml3qjH94-lpRI3hx8yEy-6" target="Ml3qjH94-lpRI3hx8yEy-8">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-8" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;Load Master Key&lt;br&gt;from Secure File&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=11;" vertex="1" parent="1">
+                    <mxGeometry x="140" y="250" width="130" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-9" value="NO" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;fontSize=11;fontStyle=1;fontColor=#000000;" edge="1" parent="1" source="Ml3qjH94-lpRI3hx8yEy-6" target="Ml3qjH94-lpRI3hx8yEy-10">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-10" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;GENERATE MASTER KEY&lt;br&gt;─────────────────────&lt;br&gt;1. random_bytes(32)&lt;br&gt;2. Convert to hex&lt;br&gt;3. Save to secure file&lt;br&gt;4. chmod 0600&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;align=left;spacingLeft=10;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="482" y="172" width="227" height="114" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-11" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;" edge="1" parent="1" source="Ml3qjH94-lpRI3hx8yEy-8" target="Ml3qjH94-lpRI3hx8yEy-13">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="205" y="330"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-12" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;" edge="1" parent="1" source="Ml3qjH94-lpRI3hx8yEy-10" target="Ml3qjH94-lpRI3hx8yEy-13">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="525" y="330"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-13" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;2. GENERATE IDENTIFIERS&lt;br&gt;───────────────────────────&lt;br&gt;• Report ID: WB-YYYY-XXXXXXXX&lt;br&gt;• Access Code: XXXX-XXXX-XXXX&lt;br&gt;  (Human-readable, no ambiguous chars)&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;align=left;spacingLeft=10;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="220" y="310" width="288" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-14" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;" edge="1" parent="1" source="Ml3qjH94-lpRI3hx8yEy-13" target="Ml3qjH94-lpRI3hx8yEy-15">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-15" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;3. ENCRYPT REPORT DATA&lt;br&gt;─────────────────────────────&lt;br&gt;Algorithm: AES-256-CBC&lt;br&gt;&lt;br&gt;1. Generate random IV (16 bytes)&lt;br&gt;2. Encrypt data with Master Key&lt;br&gt;3. Combine: IV + Encrypted Data&lt;br&gt;4. Base64 encode result&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;align=left;spacingLeft=10;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="211.5" y="433" width="305" height="149" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-16" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;" edge="1" parent="1" source="Ml3qjH94-lpRI3hx8yEy-15" target="Ml3qjH94-lpRI3hx8yEy-17">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-17" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;4. HASH ACCESS CODE&lt;br&gt;─────────────────────────&lt;br&gt;• password_hash (bcrypt)&lt;br&gt;• One-way, irreversible&lt;br&gt;• For verification only&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;align=left;spacingLeft=10;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="227" y="618" width="267" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-18" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;" edge="1" parent="1" source="Ml3qjH94-lpRI3hx8yEy-17" target="Ml3qjH94-lpRI3hx8yEy-19">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-19" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;Has File&lt;br&gt;Attachments?&lt;/font&gt;" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="292" y="741" width="137" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-20" value="YES" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;fontSize=11;fontStyle=1;fontColor=#000000;" edge="1" parent="1" source="Ml3qjH94-lpRI3hx8yEy-19" target="Ml3qjH94-lpRI3hx8yEy-21">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-21" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;5. ENCRYPT FILES&lt;br&gt;────────────────&lt;br&gt;• Read file content&lt;br&gt;• AES-256-CBC encrypt&lt;br&gt;• Generate file hash&lt;br&gt;• Save encrypted file&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;align=left;spacingLeft=8;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="539" y="736" width="184" height="103" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-22" value="NO" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;fontSize=11;fontStyle=1;fontColor=#000000;" edge="1" parent="1" source="Ml3qjH94-lpRI3hx8yEy-19" target="Ml3qjH94-lpRI3hx8yEy-24">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-24" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;6. SECURE DATABASE STORAGE&lt;br&gt;─────────────────────────&lt;br&gt;• PDO with prepared statements&lt;br&gt;• SSL/TLS connection&lt;br&gt;• Begin transaction&lt;br&gt;• Store encrypted data&lt;br&gt;• Commit transaction&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;align=left;spacingLeft=10;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="227" y="870" width="267" height="127" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-25" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;" edge="1" parent="1" source="Ml3qjH94-lpRI3hx8yEy-24" target="Ml3qjH94-lpRI3hx8yEy-26">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-26" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;7. Return to Whistleblower&lt;br&gt;(Report ID + Access Code)&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;strokeWidth=1;" vertex="1" parent="1">
+                    <mxGeometry x="259" y="1019" width="210" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-27" value="" style="endArrow=block;html=1;strokeColor=#000000;strokeWidth=2;endFill=1;" edge="1" parent="1" source="Ml3qjH94-lpRI3hx8yEy-26" target="Ml3qjH94-lpRI3hx8yEy-28">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-28" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;END&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="312" y="1092" width="100" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="Ml3qjH94-lpRI3hx8yEy-34" style="edgeStyle=none;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.845;entryY=0.018;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="Ml3qjH94-lpRI3hx8yEy-21" target="Ml3qjH94-lpRI3hx8yEy-24">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
